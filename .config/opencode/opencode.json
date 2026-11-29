@@ -1,8 +1,32 @@
 {
     "$schema": "https://opencode.ai/config.json",
-    "enabled_providers": ["ollama"],
-    "model": "ollama/ornith-1.5:9b",
+    "mcp": {
+        "servers": {
+            "time": {
+                "type": "local",
+                "command":["npx", "-y", "time-mcp", "--local-timezone=Asia/Tokyo"],
+                "enabled": true
+            },
+            "context7": {
+                "type": "remote",
+                "url": "https://mcp.context7.com/mcp",
+                "enabled": true
+            }
+        }
+    },
+    "enabled_providers": ["ollama", "openrouter", "openai"],
+    "model": "openrouter/nvidia/nemotron-3.5-lightning:free",
     "provider": {
+        "models": {
+            "openrouter": {
+                "nvidia/nemotron-3.5-lightning:free": { "tool": true }
+            }
+        },
+        "models": {
+            "openai": {
+                "gpt-6-luna": { "tool": true }
+            }
+        },
         "ollama": {
             "npm": "@ai-sdk/openai-compatible",
             "options": {
