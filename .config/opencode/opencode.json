@@ -1,6 +1,6 @@
 {
     "$schema": "https://opencode.ai/config.json",
-    "enabled_providers": ["ollama"],
+    "enabled_providers": ["ollama", "anthropic", "openai", "google", "openrouter"],
     "model": "ollama/ornith-1.5:9b",
     "provider": {
         "ollama": {
