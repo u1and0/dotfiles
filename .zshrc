@@ -178,4 +178,5 @@ else; printf "Install zplug? [y/N]: "
     zsh && source $0  # .zshrc再リロード
     fi
 fi
+
 # vim:ft=zsh

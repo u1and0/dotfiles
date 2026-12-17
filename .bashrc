@@ -15,7 +15,10 @@ fi
 # Deno path
 if type deno > /dev/null 2>&1; then
     [ -e "${HOME}/.deno/bin" ] && export PATH="$PATH:${HOME}/.deno/bin"
+    # deno auto setting
+    [ -f ${HOME}/.deno/env ] && source ${HOME}/.deno/env
 fi
+
 # LinuxBrew setting
 if type brew > /dev/null 2>&1; then
     export PATH="/home/linuxbrew/.linuxbrew/bin:$PATH"
@@ -101,9 +104,6 @@ type fasd > /dev/null 2>&1 && eval "$(fasd --init auto)"
 # choosenim bin's path
 type choosenim > /dev/null 2>&1 && export PATH="${HOME}/.nimble/bin:${PATH}"
 export PYTHONPATH=~/home/python
-
-# deno auto setting
-[ -f ${HOME}/.deno/env ] && source ${HOME}/.deno/env
 
 # ddgr default browser
 export BROWSER=w3m
